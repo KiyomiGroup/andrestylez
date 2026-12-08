@@ -37,3 +37,10 @@ It is referenced in 3 places in `index.html` (hero, about section ×2).
 | Cursor, menu, scroll effects | `assets/js/main.js` |
 | Text, sections, links | `index.html` |
 | Artist photo | `assets/images/` |
+
+## Theme: white & purple
+- Colours are defined as tokens at the top of `assets/css/hero.css` (`--ds-purple`, `--ds-ink`, ...) and mapped onto the old variable names in `assets/css/style.css`.
+- The home page hero and nav live in `assets/css/hero.css`.
+- Full guide: open `design-system/index.html` (or `/design-system/` once deployed).
+- Link-in-bio page: `listen/index.html` → `/listen/`.
+- The dark/light toggle was removed; the site is white and purple only.

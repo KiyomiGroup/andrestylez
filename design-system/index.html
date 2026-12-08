@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Design System · ANDRESTYLEZ</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--purple:#6C2BD9;--purple-dim:#4C1D95;--purple-soft:#8B5CF6;--lav:#E7DEFA;--tint:#F4F0FB;--ink:#1A0F2E;--grey:#5B5470;--white:#fff;
+--display:'Bebas Neue',sans-serif;--body:'DM Sans',sans-serif;--mono:'Space Mono',monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--body);color:var(--ink);background:#fff;line-height:1.6}
+.w{max-width:1040px;margin:0 auto;padding:0 24px}
+header{padding:72px 0 48px;background:radial-gradient(ellipse 80% 80% at 50% 0,#fff,var(--tint) 70%,var(--lav))}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--purple)}
+.eyebrow::before{content:'[ ';color:var(--grey)}.eyebrow::after{content:' ]';color:var(--grey)}
+h1{font-family:var(--display);font-size:clamp(64px,12vw,140px);line-height:.88;font-weight:400;margin:16px 0}
+header p{max-width:560px;color:var(--grey)}
+section{padding:64px 0;border-top:1px solid var(--lav)}
+h2{font-family:var(--display);font-size:44px;font-weight:400;letter-spacing:1px;margin:10px 0 8px}
+.lead{color:var(--grey);max-width:620px;margin-bottom:28px}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.chip{border-radius:16px;overflow:hidden;border:1px solid var(--lav)}
+.chip i{display:block;height:96px}
+.chip b{display:block;padding:10px 12px 0;font-size:14px}
+.chip code{display:block;padding:0 12px 4px;font-family:var(--mono);font-size:11px;color:var(--grey)}
+.chip small{display:block;padding:0 12px 12px;font-size:12px;color:var(--grey)}
+.type>div:not(.eyebrow){display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid var(--lav)}
+.type>div span{font-family:var(--mono);font-size:11px;color:var(--grey);text-align:right;flex-shrink:0}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.btn{font:600 14px var(--body);padding:13px 24px;border-radius:999px;border:1px solid transparent;text-decoration:none;display:inline-block}
+.b1{background:var(--purple);color:#fff}.b2{background:#fff;color:var(--ink);border-color:var(--ink)}.b3{background:var(--ink);color:#fff}
+.b4{background:transparent;color:var(--purple);border-color:var(--purple)}
+.nav{display:inline-flex;gap:2px;padding:6px;border:1px solid var(--lav);border-radius:999px;box-shadow:0 6px 24px -12px rgba(76,29,149,.35)}
+.nav a{font:400 11px var(--mono);letter-spacing:2px;text-transform:uppercase;padding:9px 16px;border-radius:999px;color:var(--grey);text-decoration:none}.nav a.on{background:var(--tint);color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{position:relative;border-radius:20px;padding:20px;min-height:150px;color:#fff;overflow:hidden}
+.card h4{font-size:14px;max-width:60%;margin-bottom:24px}.card .pill{border:1px solid rgba(255,255,255,.7);border-radius:999px;padding:6px 14px;font-size:12px}
+.card::after{content:'';position:absolute;right:-40px;top:50%;width:150px;height:150px;transform:translateY(-50%);border-radius:50%;background:rgba(255,255,255,.12)}
+.motif{display:flex;align-items:center;margin:8px 0}
+.motif i{width:150px;height:150px;border-radius:50%;margin-left:-30px}.motif i:first-child{margin-left:0}
+.rules li{margin:0 0 10px 18px;color:var(--grey)}.rules strong{color:var(--ink)}
+pre{background:var(--ink);color:#e9e2ff;font:12px/1.7 var(--mono);padding:20px;border-radius:16px;overflow:auto}
+.sp{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap}.sp div{background:var(--lav);width:var(--s);height:var(--s);border-radius:6px;position:relative}.sp span{position:absolute;top:100%;left:0;font:10px var(--mono);margin-top:6px;color:var(--grey)}
+footer{padding:40px 0;font:11px var(--mono);letter-spacing:2px;color:var(--grey);text-transform:uppercase}
+</style>
+</head>
+<body>
+<header><div class="w">
+  <div class="eyebrow">Design System · v1</div>
+  <h1>ANDRESTYLEZ<br>WHITE &amp; PURPLE</h1>
+  <p>One purple, lots of white, deep violet-ink for contrast. Big circles, pill buttons, outlined type. Everything on the site pulls from the tokens below.</p>
+</div></header>
+
+<section><div class="w">
+  <div class="eyebrow">Color</div><h2>Palette</h2>
+  <p class="lead">Purple is the only accent. Use it for actions and emphasis, never as body text on lavender.</p>
+  <div class="sw">
+    <div class="chip"><i style="background:#6C2BD9"></i><b>Purple</b><code>#6C2BD9 · --ds-purple</code><small>Buttons, links, highlights, hero circle</small></div>
+    <div class="chip"><i style="background:#4C1D95"></i><b>Purple Deep</b><code>#4C1D95 · --ds-purple-dim</code><small>Hover and pressed states</small></div>
+    <div class="chip"><i style="background:#8B5CF6"></i><b>Purple Soft</b><code>#8B5CF6 · --ds-purple-soft</code><small>Illustrations, secondary accents</small></div>
+    <div class="chip"><i style="background:#1A0F2E"></i><b>Ink</b><code>#1A0F2E · --ds-ink</code><small>Text, dark cards, footer</small></div>
+    <div class="chip"><i style="background:#5B5470"></i><b>Grey</b><code>#5B5470 · --ds-grey</code><small>Secondary text, captions</small></div>
+    <div class="chip"><i style="background:#E7DEFA"></i><b>Lavender</b><code>#E7DEFA · --ds-lav</code><small>Borders, dividers, tiles</small></div>
+    <div class="chip"><i style="background:#F4F0FB"></i><b>Tint</b><code>#F4F0FB · --ds-tint</code><small>Alternate section background</small></div>
+    <div class="chip"><i style="background:#fff"></i><b>White</b><code>#FFFFFF · --ds-white</code><small>Page background, text on purple</small></div>
+  </div>
+</div></section>
+
+<section><div class="w type">
+  <div class="eyebrow">Type</div><h2>Typography</h2>
+  <p class="lead">Three voices: poster headlines, clean body, mono labels.</p>
+  <div><p style="font:400 72px/1 var(--display);letter-spacing:1px">BEBAS NEUE HEADLINES</p><span>Display · section titles, logo<br>clamp(52px, 7vw, 96px)</span></div>
+  <div><p style="font:700 48px/1 var(--body);letter-spacing:-1.5px">DM Sans Bold</p><span>Hero name · 700 · -2px tracking</span></div>
+  <div><p style="font:400 17px/1.6 var(--body);max-width:520px">DM Sans body copy. Light to regular weight, generous line height, comfortable on white.</p><span>Body · 300–500 · 15–17px</span></div>
+  <div><p style="font:400 11px var(--mono);letter-spacing:3px;text-transform:uppercase;color:var(--purple)">[ Section label ]</p><span>Space Mono · 10–11px<br>uppercase · 2–4px tracking</span></div>
+</div></section>
+
+<section><div class="w">
+  <div class="eyebrow">Components</div><h2>Buttons &amp; nav</h2>
+  <p class="lead">Everything interactive is a pill (radius 999px).</p>
+  <div class="row" style="margin-bottom:28px">
+    <a class="btn b1" href="#">Primary</a><a class="btn b2" href="#">Light</a><a class="btn b3" href="#">Dark</a><a class="btn b4" href="#">Outline</a>
+  </div>
+  <div class="nav"><a class="on" href="#">About</a><a href="#">Music</a><a href="#">Videos</a><a href="#">Shows</a></div>
+</div></section>
+
+<section><div class="w">
+  <div class="eyebrow">Components</div><h2>Cards &amp; circles</h2>
+  <p class="lead">The hero motif is overlapping circles: purple, black-and-white photo, full-colour photo. Cards are 20px radius with a circle cut-out on one side.</p>
+  <div class="motif"><i style="background:var(--purple)"></i><i style="background:linear-gradient(135deg,#ddd,#555)"></i><i style="background:var(--ink)"></i></div>
+  <div class="cards" style="margin-top:24px">
+    <div class="card" style="background:var(--ink)"><h4>Dark card for releases</h4><span class="pill">Explore</span></div>
+    <div class="card" style="background:var(--purple)"><h4>Purple card for the call to action</h4><span class="pill">Join free</span></div>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <div class="eyebrow">Layout</div><h2>Spacing &amp; shape</h2>
+  <div class="sp" style="margin-bottom:40px"><div style="--s:8px"><span>8</span></div><div style="--s:16px"><span>16</span></div><div style="--s:24px"><span>24</span></div><div style="--s:32px"><span>32</span></div><div style="--s:48px"><span>48</span></div><div style="--s:64px"><span>64</span></div></div>
+  <ul class="rules">
+    <li><strong>Radius:</strong> 999px for buttons, nav and chips · 20px for cards · 50% for photo circles.</li>
+    <li><strong>Sections:</strong> alternate white and Tint backgrounds, 64–120px vertical padding, 1200px max width.</li>
+    <li><strong>Shadows:</strong> soft and purple-tinted, e.g. 0 24px 40px -22px rgba(76,29,149,.7).</li>
+    <li><strong>Photos:</strong> keep the black-and-white photo for the middle circle, the colour portrait on the right.</li>
+    <li><strong>Text on purple</strong> is always white. <strong>Text on white</strong> is Ink or Grey.</li>
+    <li><strong>Motion:</strong> 0.2–0.25s hover lifts of 3–4px. Respect prefers-reduced-motion.</li>
+  </ul>
+</div></section>
+
+<section><div class="w">
+  <div class="eyebrow">Code</div><h2>Tokens</h2>
+  <p class="lead">Defined in <code>assets/css/hero.css</code> (and mapped onto the legacy variables in <code>style.css</code>).</p>
+<pre>:root{
+  --ds-purple:#6C2BD9;  --ds-purple-dim:#4C1D95;  --ds-purple-soft:#8B5CF6;
+  --ds-lav:#E7DEFA;     --ds-tint:#F4F0FB;        --ds-ink:#1A0F2E;
+  --ds-grey:#5B5470;    --ds-white:#fff;
+}
+/* legacy names, same values */
+--red:var(--ds-purple); --black:#fff; --white:var(--ds-ink);</pre>
+</div></section>
+<footer><div class="w">Andrestylez · Design System v1 · Lagos</div></footer>
+</body>
+</html>

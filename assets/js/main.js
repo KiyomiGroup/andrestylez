@@ -64,20 +64,6 @@
   document.querySelectorAll('#hero .reveal').forEach((el, i) => {
     setTimeout(() => el.classList.add('in'), 200 + i * 150);
   });
-// ── DARK / LIGHT THEME TOGGLE ──────────────────────────────────
-(function() {
-  const btn = document.getElementById('themeToggle');
-  const html = document.documentElement;
-  const saved = localStorage.getItem('theme');
-  if (saved === 'light') html.classList.add('light');
-
-  if (btn) {
-    btn.addEventListener('click', () => {
-      html.classList.toggle('light');
-      localStorage.setItem('theme', html.classList.contains('light') ? 'light' : 'dark');
-    });
-  }
-})();
 
 // ── SEND MESSAGE → MAILTO ─────────────────────────────────────
 (function() {
