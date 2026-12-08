@@ -17,10 +17,9 @@
       requestAnimationFrame(animateRing);
     }
     animateRing();
-    document.querySelectorAll('a, button, .track-card, .video-card, .gal-item, .merch-card, .show-row').forEach(el => {
-      el.addEventListener('mouseenter', () => { cursor.classList.add('hover'); });
-      el.addEventListener('mouseleave', () => { cursor.classList.remove('hover'); });
-    });
+    const CLICKABLE = 'a, button, [role="button"], .track-card, .video-card, .gal-item, .merch-card, .show-row, .hx-card, #vinyl, label, select';
+    document.addEventListener('mouseover', e => { if (e.target.closest && e.target.closest(CLICKABLE)) cursor.classList.add('hover'); });
+    document.addEventListener('mouseout', e => { if (e.target.closest && e.target.closest(CLICKABLE) && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest(CLICKABLE))) cursor.classList.remove('hover'); });
   }
 
   // MOBILE MENU
