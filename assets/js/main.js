@@ -18,8 +18,8 @@
     }
     animateRing();
     document.querySelectorAll('a, button, .track-card, .video-card, .gal-item, .merch-card, .show-row').forEach(el => {
-      el.addEventListener('mouseenter', () => { cursor.style.width = '18px'; cursor.style.height = '18px'; ring.style.width = '50px'; ring.style.height = '50px'; });
-      el.addEventListener('mouseleave', () => { cursor.style.width = '10px'; cursor.style.height = '10px'; ring.style.width = '36px'; ring.style.height = '36px'; });
+      el.addEventListener('mouseenter', () => { cursor.classList.add('hover'); });
+      el.addEventListener('mouseleave', () => { cursor.classList.remove('hover'); });
     });
   }
 

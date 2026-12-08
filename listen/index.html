@@ -16,6 +16,7 @@
 </head>
 <body>
 
+<div class="cursor" id="cursor"></div>
 <div class="bg" aria-hidden="true">
   <img class="bg-texture" src="../assets/images/hero-bg-uploaded.png" alt="">
   <div class="bg-name">ANDRESTYLEZ</div>
@@ -100,5 +101,11 @@
   </div>
 </div>
 
+<script>
+(function(){var c=document.getElementById('cursor');if(!c||!window.matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+document.body.classList.add('has-cursor');
+document.addEventListener('mousemove',function(e){c.style.left=e.clientX+'px';c.style.top=e.clientY+'px'});
+document.querySelectorAll('a').forEach(function(a){a.addEventListener('mouseenter',function(){c.classList.add('hover')});a.addEventListener('mouseleave',function(){c.classList.remove('hover')})});})();
+</script>
 </body>
 </html>

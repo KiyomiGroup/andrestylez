@@ -71,3 +71,10 @@ a{color:inherit;text-decoration:none}ul{list-style:none}
 a:focus-visible{outline:2px solid var(--purple);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.marquee-track,.pulse{animation:none}*{transition:none!important}}
 @media (max-width:420px){.release-art{width:88px;height:88px}.release-title{font-size:28px}}
+
+/* music-note cursor */
+.cursor{position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);display:none;width:30px!important;height:30px!important;border-radius:0!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 18V5l12-2v13' fill='none' stroke='white' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='6' cy='18' r='3' fill='none' stroke='white' stroke-width='4.5'/%3E%3Ccircle cx='18' cy='16' r='3' fill='none' stroke='white' stroke-width='4.5'/%3E%3Cpath d='M9 18V5l12-2v13' fill='none' stroke='%236C2BD9' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='6' cy='18' r='3' fill='%236C2BD9' stroke='%236C2BD9' stroke-width='1'/%3E%3Ccircle cx='18' cy='16' r='3' fill='%236C2BD9' stroke='%236C2BD9' stroke-width='1'/%3E%3C/svg%3E") center/contain no-repeat!important;transition:transform .2s!important;filter:drop-shadow(0 2px 4px rgba(26,15,46,.25))}
+.cursor.hover{transform:translate(-50%,-50%) scale(1.35)}
+.cursor-ring{display:none!important}
+
+@media (hover:hover) and (pointer:fine){body.has-cursor,body.has-cursor a{cursor:none}body.has-cursor .cursor{display:block}}
