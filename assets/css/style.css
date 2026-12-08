@@ -731,7 +731,7 @@
     overflow: hidden;
   }
   #newsletter::before {
-    content: 'ANDRESTYLEZ';
+    content: 'GBÁDÉ';
     position: absolute;
     right: -20px; top: 50%;
     transform: translateY(-50%);
@@ -1628,7 +1628,7 @@
     repeating-linear-gradient(90deg, transparent, transparent 30px, rgba(108,43,217,0.06) 30px, rgba(108,43,217,0.06) 31px);
 }
 .gm5::after {
-  content: 'ANDRESTYLEZ';
+  content: 'GBÁDÉ';
   position: absolute;
   bottom: 16px;
   left: 16px;

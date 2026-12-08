@@ -1,4 +1,4 @@
-# ANDRESTYLEZ — Website
+# GBÁDÉ — Website (formerly Andrestylez)
 
 ## Project Structure
 

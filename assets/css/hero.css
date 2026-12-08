@@ -20,7 +20,7 @@
 
 /* hero shell */
 #hero.hx{position:relative;display:block;height:auto;min-height:100vh;padding:112px clamp(16px,4vw,56px) 40px;background:radial-gradient(ellipse 80% 60% at 50% 30%,#fff 0%,var(--ds-tint) 70%,var(--ds-lav) 100%);overflow:hidden;color:var(--ds-ink)}
-.hx-word{position:absolute;top:calc(112px + 4vw);left:50%;transform:translateX(-50%);font-family:var(--font-display);font-size:clamp(120px,30vw,470px);line-height:.8;letter-spacing:4px;color:transparent;-webkit-text-stroke:1.5px rgba(108,43,217,.32);white-space:nowrap;pointer-events:none;z-index:0}
+.hx-word{position:absolute;top:calc(112px + 4vw);left:50%;transform:translateX(-50%);font-family:var(--font-display);font-size:clamp(150px,38vw,540px);line-height:.8;letter-spacing:6px;color:transparent;-webkit-text-stroke:1.5px rgba(108,43,217,.32);white-space:nowrap;pointer-events:none;z-index:0}
 
 /* circles */
 .hx-stage{position:relative;z-index:2;display:flex;justify-content:center;align-items:center;width:100%;max-width:1200px;margin:0 auto;--d:min(34vw,420px)}
