@@ -5,8 +5,7 @@
 <meta name="theme-color" content="#6C2BD9">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GBÁDÉ</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="stylesheet" href="assets/css/hero.css">
 </head>
@@ -18,15 +17,18 @@
 <nav id="mainNav">
   <a href="#" class="nav-logo">GBÁDÉ</a>
   <ul class="nav-links">
+    <li><a href="#" class="on">Home</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="#music">Music</a></li>
     <li><a href="#videos">Videos</a></li>
     <li><a href="#shows">Shows</a></li>
     <li><a href="#merch">Merch</a></li>
     <li><a href="#contact">Contact</a></li>
-    <li><a href="listen/">Listen</a></li>
-  </ul>
+    </ul>
+  <div class="nav-right">
+  <a class="nav-ghost" href="listen/">Listen</a>
   <a class="nav-cta" href="https://chat.whatsapp.com/EL8XQETTsJDG9cMGXseMUk?s=cl&amp;p=i&amp;iam=2" target="_blank" rel="noopener">Inner Circle</a>
+  </div>
   <button class="hamburger" id="hamburger" aria-label="Menu">
     <span></span><span></span><span></span>
   </button>
@@ -54,6 +56,8 @@
  hero-artist.png      → artist portrait, centred, bottom-anchored, full height
 ════════════════════════════════════════ -->
 <section id="hero" class="hx">
+<div class="hx-frame">
+<div class="hx-stagewrap">
   <div class="hx-word" aria-hidden="true">GBÁDÉ</div>
 
   <div class="hx-rail hx-rail-l" aria-label="Quick links">
@@ -86,6 +90,7 @@
     </div>
   </div>
 
+  </div>
   <div class="hx-cards">
     <a class="hx-card" href="https://open.spotify.com/track/2Qhw9dALw3G4tDysNQ5asZ?si=KiUqcF86RhSm_cYwI0UJSg" target="_blank" rel="noopener">
       <div class="hx-card-art"><img src="assets/images/gallery-1.jpg" alt=""></div>
@@ -103,6 +108,13 @@
       <span class="hx-card-go">↗</span>
     </a>
   </div>
+  <div class="hx-dock" role="navigation" aria-label="Quick menu">
+    <button type="button" class="hx-dock-menu" onclick="document.getElementById('hamburger').click()"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h16M4 16h16"/></svg> Menu</button>
+    <a href="#music">Music</a><a href="#videos">Videos</a><a href="#shows">Shows</a>
+    <span class="hx-dock-sep"></span>
+    <a class="hx-dock-join" href="https://chat.whatsapp.com/EL8XQETTsJDG9cMGXseMUk?s=cl&amp;p=i&amp;iam=2" target="_blank" rel="noopener">Join +</a>
+  </div>
+</div>
 </section>
 
 <div class="marquee-bar">

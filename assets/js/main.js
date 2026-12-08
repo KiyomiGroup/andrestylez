@@ -88,3 +88,9 @@
     window.location.href = 'mailto:andrestylez0017@gmail.com?subject=' + subject + '&body=' + body;
   });
 })();
+
+// close the full-screen menu by clicking the backdrop or pressing Escape
+if (mobileMenu) {
+  mobileMenu.addEventListener('click', e => { if (e.target === mobileMenu) closeMobile(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && menuOpen) closeMobile(); });
+}
