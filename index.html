@@ -13,14 +13,36 @@
 /* old single-page links (e.g. /#about) -> new pages */
 (function(){var m=location.hash.replace('#','');if(['about','music','videos','shows','gallery','merch','contact'].indexOf(m)>-1)location.replace(m+'/');})();
 </script>
+<script>
+/* landing intro: once per session on the homepage (?intro forces it) */
+(function(){try{var f=/[?&]intro\b/.test(location.search);if(f||!sessionStorage.getItem('gbade-intro'))document.documentElement.classList.add('intro-on');}catch(e){}})();
+</script>
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="stylesheet" href="assets/css/hero.css">
 <link rel="stylesheet" href="assets/css/theme.css">
 <link rel="stylesheet" href="assets/css/pages.css">
+<link rel="stylesheet" href="assets/css/intro.css">
 </head>
 <body>
 
+<div class="intro" id="intro" role="dialog" aria-label="GBÁDÉ intro">
+  <div class="intro-half l">
+    <div class="intro-stage">
+      <svg viewBox="0 0 1000 440" role="img" aria-label="GBÁDÉ">
+        <defs><clipPath id="i-letters"><text class="i-word" x="500" y="360" text-anchor="middle">GBÁDÉ</text></clipPath></defs>
+        <g clip-path="url(#i-letters)"><g class="i-rise">
+          <g class="i-w2" opacity=".55"><path fill="var(--ifill2)" d="M0 24Q125 -6 250 24T500 24T750 24T1000 24T1250 24T1500 24T1750 24T2000 24V500H0Z"/></g>
+          <g class="i-w1"><path fill="var(--ifill)" d="M0 34Q125 4 250 34T500 34T750 34T1000 34T1250 34T1500 34T1750 34T2000 34V500H0Z"/></g>
+        </g></g>
+        <text class="i-word i-outline" x="500" y="360" text-anchor="middle">GBÁDÉ</text>
+      </svg>
+      <div class="i-cta"><button type="button" class="i-btn">Enter</button></div>
+    </div>
+    <button type="button" class="i-skip">Skip</button>
+  </div>
+</div>
+<script src="assets/js/intro.js"></script>
 <div class="cursor" id="cursor"></div>
 <div class="cursor-ring" id="cursorRing"></div>
 
