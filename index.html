@@ -14,8 +14,8 @@
 (function(){var m=location.hash.replace('#','');if(['about','music','videos','shows','gallery','merch','contact'].indexOf(m)>-1)location.replace(m+'/');})();
 </script>
 <script>
-/* landing intro: once per session on the homepage (?intro forces it) */
-(function(){try{var f=/[?&]intro\b/.test(location.search);if(f||!sessionStorage.getItem('gbade-intro'))document.documentElement.classList.add('intro-on');}catch(e){}})();
+/* loading intro: show when someone arrives from outside the site (a shared link, bio link, search...). ?intro forces it */
+(function(){try{var f=/[?&]intro/.test(location.search),ext=true;if(document.referrer){try{ext=new URL(document.referrer).origin!==location.origin}catch(e){}}if(f||ext)document.documentElement.classList.add('intro-on');}catch(e){}})();
 </script>
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/style.css">
@@ -26,7 +26,7 @@
 </head>
 <body>
 
-<div class="intro" id="intro" role="dialog" aria-label="GBÁDÉ intro">
+<div class="intro" id="intro" role="dialog" aria-label="GBÁDÉ loading">
   <div class="intro-half l">
     <div class="intro-stage">
       <svg viewBox="0 0 1000 440" role="img" aria-label="GBÁDÉ">
