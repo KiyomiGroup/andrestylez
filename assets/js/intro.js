@@ -42,6 +42,7 @@
     if(opened) return; opened=true;
     root.classList.add('intro-opening');
     intro.classList.add('open');
+    document.dispatchEvent(new Event('gbade-intro-open'));   // the music player starts on this
     setTimeout(function(){
       root.classList.remove('intro-on','intro-opening');
       if(intro.parentNode) intro.parentNode.removeChild(intro);

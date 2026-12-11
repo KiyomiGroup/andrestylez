@@ -1,5 +1,5 @@
 /* Casanova pre-save music player.
-   Starts when a visitor arrives (browsers only allow sound after a first tap/click/key, so if autoplay is
+   Starts the moment the loading intro opens onto the site (or straight away when there is no intro). Browsers only allow sound after a first tap/click/key, so if autoplay is
    blocked it starts on the visitor's first interaction). A floating button pauses / resumes it.
    Drop the track at assets/audio/casanova.mp3. If the file is missing, the player stays hidden. */
 (function(){
@@ -57,8 +57,10 @@
   audio.addEventListener('play',setUI); audio.addEventListener('pause',setUI);
 
   // blocked autoplay -> start on the visitor's first tap / click / key press
+  var intro=function(){ var c=document.documentElement.classList; return c.contains('intro-on')&&!c.contains('intro-opening'); };
   function onGesture(e){
     if(ui.contains(e.target)) return;
+    if(intro()) return;                 // nothing plays while the loading intro is still on screen
     if(userPaused){ cleanup(); return; }
     play().then(function(ok){ if(ok) cleanup(); });
   }
@@ -79,6 +81,16 @@
   audio.addEventListener('error',function(){ if(ui.parentNode) ui.parentNode.removeChild(ui); cleanup(); });
   audio.addEventListener('canplay',function(){
     if(!ui.parentNode){ document.body.appendChild(ui); requestAnimationFrame(function(){ ui.classList.add('show'); }); }
-    if(!userPaused) play();   // works when the browser allows autoplay; otherwise the first gesture above starts it
+    begin();
   },{once:true});
+
+  // start playing when the intro opens onto the site (or immediately if there is no intro on this page)
+  var ready=false, started=false;
+  function begin(){ ready=true; go(); }
+  function go(){
+    if(started||!ready||intro()||userPaused) return;
+    started=true;
+    play();                              // allowed when the browser trusts the site; otherwise the first tap/click starts it
+  }
+  document.addEventListener('gbade-intro-open',function(){ setTimeout(function(){ started=false; go(); },0); });
 })();
