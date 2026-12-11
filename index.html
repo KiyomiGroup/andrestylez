@@ -5,9 +5,19 @@
 <meta name="theme-color" content="#6C2BD9">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GBÁDÉ</title>
+<script>
+/* apply the saved light/dark choice before first paint (no flash) */
+(function(){try{if(localStorage.getItem('gbade-theme')==='dark'){var r=document.documentElement;r.classList.remove('light');r.classList.add('dark');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','#000000');}}catch(e){}})();
+</script>
+<script>
+/* old single-page links (e.g. /#about) -> new pages */
+(function(){var m=location.hash.replace('#','');if(['about','music','videos','shows','gallery','merch','contact'].indexOf(m)>-1)location.replace(m+'/');})();
+</script>
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="stylesheet" href="assets/css/hero.css">
+<link rel="stylesheet" href="assets/css/theme.css">
+<link rel="stylesheet" href="assets/css/pages.css">
 </head>
 <body>
 
@@ -15,17 +25,22 @@
 <div class="cursor-ring" id="cursorRing"></div>
 
 <nav id="mainNav">
-  <a href="#" class="nav-logo">GBÁDÉ</a>
+  <a href="./" class="nav-logo">GBÁDÉ</a>
   <ul class="nav-links">
-    <li><a href="#" class="on">Home</a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="#music">Music</a></li>
-    <li><a href="#videos">Videos</a></li>
-    <li><a href="#shows">Shows</a></li>
-    <li><a href="#merch">Merch</a></li>
-    <li><a href="#contact">Contact</a></li>
+    <li><a href="./" class="on">Home</a></li>
+    <li><a href="about/">About</a></li>
+    <li><a href="music/">Music</a></li>
+    <li><a href="videos/">Videos</a></li>
+    <li><a href="shows/">Shows</a></li>
+    <li><a href="merch/">Merch</a></li>
+    <li><a href="contact/">Contact</a></li>
     </ul>
   <div class="nav-right">
+  <button type="button" class="theme-switch" id="themeSwitch" role="switch" aria-checked="false" aria-label="Dark mode" title="Light / dark mode">
+    <svg class="ts-ico ts-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <svg class="ts-ico ts-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    <span class="ts-knob"></span>
+  </button>
   <a class="nav-ghost" href="listen/">Listen</a>
   <a class="nav-cta" href="https://chat.whatsapp.com/EL8XQETTsJDG9cMGXseMUk?s=cl&amp;p=i&amp;iam=2" target="_blank" rel="noopener">Inner Circle</a>
   </div>
@@ -37,12 +52,14 @@
 <div class="mobile-menu" id="mobileMenu">
   <button type="button" class="mm-close" onclick="closeMobile()" aria-label="Close menu">Close ✕</button>
   <ul class="mobile-menu-links">
-    <li><a href="#about" onclick="closeMobile()">About</a></li>
-    <li><a href="#music" onclick="closeMobile()">Music</a></li>
-    <li><a href="#videos" onclick="closeMobile()">Videos</a></li>
-    <li><a href="#shows" onclick="closeMobile()">Shows</a></li>
-    <li><a href="#merch" onclick="closeMobile()">Merch</a></li>
-    <li><a href="#contact" onclick="closeMobile()">Book</a></li>
+    <li><a href="./" onclick="closeMobile()">Home</a></li>
+    <li><a href="about/" onclick="closeMobile()">About</a></li>
+    <li><a href="music/" onclick="closeMobile()">Music</a></li>
+    <li><a href="videos/" onclick="closeMobile()">Videos</a></li>
+    <li><a href="shows/" onclick="closeMobile()">Shows</a></li>
+    <li><a href="gallery/" onclick="closeMobile()">Gallery</a></li>
+    <li><a href="merch/" onclick="closeMobile()">Merch</a></li>
+    <li><a href="contact/" onclick="closeMobile()">Book</a></li>
   </ul>
   <div class="mobile-menu-social">
     <a href="https://open.spotify.com/track/2Qhw9dALw3G4tDysNQ5asZ" target="_blank">Spotify</a>
@@ -59,7 +76,7 @@
 <section id="hero" class="hx">
 <div class="hx-frame">
 <div class="hx-stagewrap">
-  <div class="hx-word" aria-hidden="true">GBÁDÉ</div>
+  <div class="hx-word" aria-hidden="true"><span>G</span><span>é</span></div>
 
   <div class="hx-rail hx-rail-l" aria-label="Quick links">
     <a href="https://open.spotify.com/track/2Qhw9dALw3G4tDysNQ5asZ?si=KiUqcF86RhSm_cYwI0UJSg" target="_blank" rel="noopener" aria-label="Spotify"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></a>
@@ -77,7 +94,7 @@
       <span class="hx-arrow"><svg class="ico-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span>
       <p>Music that hits different.<br>You won't hear this on TV.</p>
     </div>
-    <div class="hx-circle hx-c2"><img src="assets/images/cover-cana-web.jpg" alt="ĆǍŅÂ cover art"></div>
+    <div class="hx-circle hx-c2"><img src="assets/images/cover-casanova.jpg" alt="Casanova cover art"></div>
     <div class="hx-circle hx-c3">
       <img src="assets/images/cover-so-soothing.jpg" alt="So Soothing cover art">
       <div class="hx-c3-shade"></div>
@@ -93,9 +110,9 @@
 
   </div>
   <div class="hx-cards">
-    <a class="hx-card" href="https://open.spotify.com/track/2Qhw9dALw3G4tDysNQ5asZ?si=KiUqcF86RhSm_cYwI0UJSg" target="_blank" rel="noopener">
-      <div class="hx-card-art"><img src="assets/images/cover-cana-web.jpg" alt=""></div>
-      <div class="hx-card-body"><h3>ĆǍŅÂ is out now. Stream the latest single.</h3><span class="hx-pill">Explore</span></div>
+    <a class="hx-card hx-card-upcoming" href="https://unitedmasters.com/m/casanova-27" target="_blank" rel="noopener">
+      <div class="hx-card-art"><img src="assets/images/cover-casanova.jpg" alt=""></div>
+      <div class="hx-card-body"><div><span class="hx-kicker">Upcoming release</span><h3>Casanova is coming. Pre-add it now.</h3></div><span class="hx-pill">Pre-add</span></div>
       <span class="hx-card-go"><svg class="ico-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span>
     </a>
     <a class="hx-card" href="listen/">
@@ -111,7 +128,7 @@
   </div>
   <div class="hx-dock" role="navigation" aria-label="Quick menu">
     <button type="button" class="hx-dock-menu" onclick="document.getElementById('hamburger').click()"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h16M4 16h16"/></svg> Menu</button>
-    <a href="#music">Music</a><a href="#videos">Videos</a><a href="#shows">Shows</a>
+    <a href="music/">Music</a><a href="videos/">Videos</a><a href="shows/">Shows</a>
     <span class="hx-dock-sep"></span>
     <a class="hx-dock-join" href="https://chat.whatsapp.com/EL8XQETTsJDG9cMGXseMUk?s=cl&amp;p=i&amp;iam=2" target="_blank" rel="noopener">Join +</a>
   </div>
@@ -121,252 +138,17 @@
 <div class="marquee-bar">
   <div class="marquee-track">
     <span>GBÁDÉ</span><span class="dot">◆</span>
-    <span>ĆǍŅÂ OUT NOW</span><span class="dot">◆</span>
+    <span>CASANOVA · PRE-ADD NOW</span><span class="dot">◆</span>
     <span>AFROBEATS · LAGOS</span><span class="dot">◆</span>
     <span>VERSATILE</span><span class="dot">◆</span>
     <span>STREAM NOW</span><span class="dot">◆</span>
     <span>GBÁDÉ</span><span class="dot">◆</span>
-    <span>ĆǍŅÂ OUT NOW</span><span class="dot">◆</span>
+    <span>CASANOVA · PRE-ADD NOW</span><span class="dot">◆</span>
     <span>AFROBEATS · LAGOS</span><span class="dot">◆</span>
     <span>VERSATILE</span><span class="dot">◆</span>
     <span>STREAM NOW</span><span class="dot">◆</span>
   </div>
 </div>
-
-<!-- ═══════════════════════════════════════
- ABOUT
- about-main.jpg   → main tall portrait, left column, object-fit:cover, top-anchored
- about-accent.jpg → overlapping accent frame (55%x55%), red border, greyscale tint
-════════════════════════════════════════ -->
-<section id="about">
-  <div class="about-grid max-w">
-    <div class="about-visual reveal-left">
-      <div class="about-img-main">
-        <img src="assets/images/about-main.jpg" alt="Gbádé">
-      </div>
-      <div class="about-img-accent">
-        <img src="assets/images/about-accent.PNG" alt="Gbádé">
-      </div>
-      <div class="about-year">26</div>
-    </div>
-    <div class="about-text reveal-right">
-      <div class="section-label">Story</div>
-      <h2 class="section-title">THE<br>ART OF<br><span>STYLE</span></h2>
-      <p class="about-body">Gbádé is more than a name — it's a philosophy. Born and raised in Lagos, Nigeria, his sound is a fusion of Afrobeats, R&amp;B, and street soul that refuses genre labels.</p>
-      <p class="about-body">Versatile and unapologetic, every track is a direct transmission from life lived fully — raw, styled, and always authentic. From his debut cuts to the latest drop <em>ĆǍŅÂ</em> (2026), Gbádé is carving his own lane on the global stage.</p>
-      <div class="about-stats">
-        <div class="stat"><div class="stat-num">3</div><div class="stat-label">Releases</div></div>
-        <div class="stat"><div class="stat-num">2022</div><div class="stat-label">Since</div></div>
-        <div class="stat"><div class="stat-num">LGS</div><div class="stat-label">Lagos-Based</div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════
- MUSIC
- cover-cana.jpg        → square 1:1, fills track card 01 face completely
- cover-mariana.jpg     → square 1:1, fills track card 02 face completely
- cover-incantation.jpg → square 1:1, fills track card 03 face completely
- Fallback gradient shown if image is missing.
-════════════════════════════════════════ -->
-<section id="music">
-  <div class="max-w">
-    <div class="music-header">
-      <div>
-        <div class="section-label reveal">Discography</div>
-        <h2 class="section-title reveal">LATEST<br>RELEASES</h2>
-      </div>
-      <a href="https://audiomack.com/Andrestylez/songs" target="_blank" class="btn-ghost reveal">View All</a>
-    </div>
-    <div class="music-grid">
-
-      <div class="track-card tc1 reveal">
-        <div class="track-art">
-          <img src="assets/images/cover-cana.png" alt="ĆǍŅÂ" class="track-cover-img">
-        </div>
-        <div class="track-num">01</div>
-        <div class="track-overlay">
-          <a href="https://open.spotify.com/track/2Qhw9dALw3G4tDysNQ5asZ" target="_blank" class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></a>
-        </div>
-        <div class="track-info">
-          <div class="track-name">ĆǍŅÂ</div>
-          <div class="track-meta">Single · April 2026</div>
-        </div>
-      </div>
-
-      <div class="track-card tc2 reveal" style="transition-delay:.1s">
-        <div class="track-art">
-          <img src="assets/images/cover-mariana.png" alt="Mariana" class="track-cover-img">
-        </div>
-        <div class="track-num">02</div>
-        <div class="track-overlay">
-          <a href="https://music.apple.com/us/album/mariana-single/1823981062" target="_blank" class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></a>
-        </div>
-        <div class="track-info">
-          <div class="track-name">MARIANA</div>
-          <div class="track-meta">Single · 2025</div>
-        </div>
-      </div>
-
-      <div class="track-card tc3 reveal" style="transition-delay:.2s">
-        <div class="track-art">
-          <img src="assets/images/cover-incantation.jpeg" alt="Incantation" class="track-cover-img">
-        </div>
-        <div class="track-num">03</div>
-        <div class="track-overlay">
-          <a href="https://music.apple.com/us/album/incantation-single/1779854271" target="_blank" class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></a>
-        </div>
-        <div class="track-info">
-          <div class="track-name">INCANTATION</div>
-          <div class="track-meta">Single · 2024</div>
-        </div>
-      </div>
-
-    </div>
-
-    <div class="featured-track reveal">
-      <div class="featured-vinyl" id="vinyl"></div>
-      <div class="featured-info">
-        <div class="featured-label">// Now Streaming</div>
-        <div class="featured-title">ĆǍŅÂ</div>
-        <div class="featured-sub">Gbádé · April 11, 2026 · Prod. Adekunle Kamal / Kamalsongs</div>
-        <div class="featured-actions">
-          <a href="https://open.spotify.com/track/2Qhw9dALw3G4tDysNQ5asZ?si=KiUqcF86RhSm_cYwI0UJSg" target="_blank" class="stream-btn active">Spotify</a>
-          <a href="https://music.apple.com/us/album/%C4%87%C7%8E%C5%86%C3%A2-single/1891542517" target="_blank" class="stream-btn">Apple Music</a>
-          <a href="https://audiomack.com/Andrestylez/song/cana" target="_blank" class="stream-btn">Audiomack</a>
-          <a href="https://unitedmasters.com/m/-2485" target="_blank" class="stream-btn">All Platforms</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="videos">
-  <div class="max-w">
-    <div class="section-label reveal">Visual</div>
-    <h2 class="section-title reveal">MUSIC<br>VIDEOS <span class="coming-soon-tag" style="font-size:13px;vertical-align:middle;">Coming Soon</span></h2>
-    <div class="video-grid">
-      <div class="video-card reveal">
-        <div class="video-thumb vid1">ĆǍŅÂ</div>
-        <div class="video-overlay"><div class="video-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
-        <div class="video-caption">
-          <div class="video-title">ĆǍŅÂ — Official Video <span class="coming-soon-tag">Coming Soon</span></div>
-          <div class="video-sub">2026</div>
-        </div>
-      </div>
-      <div class="video-side">
-        <div class="video-card reveal" style="transition-delay:.15s">
-          <div class="video-thumb vid2">MARIANA</div>
-          <div class="video-overlay"><div class="video-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
-          <div class="video-caption">
-            <div class="video-title">MARIANA <span class="coming-soon-tag">Coming Soon</span></div>
-            <div class="video-sub">2025</div>
-          </div>
-        </div>
-        <div class="video-card reveal" style="transition-delay:.3s">
-          <div class="video-thumb vid3">INCANTATION</div>
-          <div class="video-overlay"><div class="video-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
-          <div class="video-caption">
-            <div class="video-title">INCANTATION <span class="coming-soon-tag">Coming Soon</span></div>
-            <div class="video-sub">2024</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="shows">
-  <div class="max-w">
-    <div class="shows-header">
-      <div>
-        <div class="section-label reveal">Live</div>
-        <h2 class="section-title reveal">UPCOMING<br>/SHOWS</h2>
-      </div>
-    </div>
-    <div class="shows-coming-placeholder reveal">
-      <div class="scp-inner">
-        <div class="scp-icon">◈</div>
-        <div class="scp-text">Tour dates coming soon. <span class="coming-soon-tag">Coming Soon</span></div>
-        <a href="#contact" class="btn-ghost" style="margin-top:28px;display:inline-block;">Book Gbádé</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════
- GALLERY
- gallery-1.jpg → gi1  (large, 4 cols × 2 rows — dominant left slot)
- gallery-2.jpg → gi2  (medium, 3 cols × 1 row — top middle)
- gallery-3.jpg → gi3  (medium, 2 cols × 1 row — top right-mid)
- gallery-4.jpg → gi4  (large, 3 cols × 2 rows — right column)
- gallery-5.jpg → gi5  (medium, 2 cols × 1 row — mid left)
- gallery-6.jpg → gi6  (medium, 3 cols × 1 row — mid right)
- gi7–gi10 are styled text tiles (no image needed).
- All images: object-fit:cover, object-position:top center, grayscale 30%.
-════════════════════════════════════════ -->
-<section id="gallery">
-  <div class="max-w">
-    <div class="section-label reveal">Visual Diary</div>
-    <h2 class="section-title reveal">GALLERY</h2>
-  </div>
-  <div class="gallery-grid">
-    <div class="gal-item gi1">
-      <img src="assets/images/gallery-1.jpg" alt="Gbádé" class="gal-img">
-      <div class="gal-img-fallback gp1">A</div>
-    </div>
-    <div class="gal-item gi2">
-      <img src="assets/images/gallery-2.jpeg" alt="Gbádé" class="gal-img">
-      <div class="gal-img-fallback gp2">S</div>
-    </div>
-    <div class="gal-item gi3">
-      <img src="assets/images/gallery-3.PNG" alt="Gbádé" class="gal-img">
-      <div class="gal-img-fallback gp3">T</div>
-    </div>
-    <div class="gal-item gi4">
-      <img src="assets/images/gallery-4.png" alt="Gbádé" class="gal-img">
-      <div class="gal-img-fallback gp4">Y</div>
-    </div>
-    <div class="gal-item gi5">
-      <div class="gal-mesh gm5"></div>
-    </div>
-    <div class="gal-item gi6">
-      <div class="gal-mesh gm6"></div>
-    </div>
-    <div class="gal-item gi7"><div class="gal-placeholder gp7">LGS</div></div>
-    <div class="gal-item gi8"><div class="gal-placeholder gp8">NGR</div></div>
-    <div class="gal-item gi9"><div class="gal-placeholder gp9">LIVE</div></div>
-    <div class="gal-item gi10"><div class="gal-placeholder gp10">2026</div></div>
-  </div>
-</section>
-
-<section id="merch">
-  <div class="max-w">
-    <div class="merch-intro">
-      <div class="merch-intro-left">
-        <div class="section-label reveal">Official</div>
-        <h2 class="section-title reveal">MERCH<br>DROP <span class="coming-soon-tag" style="font-size:13px;vertical-align:middle;">Coming Soon</span></h2>
-      </div>
-      <p class="merch-intro-right reveal">Wearable art from the Gbádé universe. Limited drops, made for those who live the aesthetic.</p>
-    </div>
-    <div class="merch-grid">
-      <div class="merch-card reveal">
-        <div class="merch-img"><div class="merch-img-inner mi1">G/B</div><div class="merch-label-overlay">Coming Soon</div></div>
-        <div class="merch-details"><div><div class="merch-name">GBÁDÉ TEE</div><div class="merch-price">TBA</div></div></div>
-      </div>
-      <div class="merch-card reveal" style="transition-delay:.15s">
-        <div class="merch-img"><div class="merch-img-inner mi2">LGS</div><div class="merch-label-overlay">Coming Soon</div></div>
-        <div class="merch-details"><div><div class="merch-name">LAGOS HOODIE</div><div class="merch-price">TBA</div></div></div>
-      </div>
-      <div class="merch-card reveal" style="transition-delay:.3s">
-        <div class="merch-img"><div class="merch-img-inner mi3">ĆǍŅ</div><div class="merch-label-overlay">Coming Soon</div></div>
-        <div class="merch-details"><div><div class="merch-name">ĆǍŅÂ CAP</div><div class="merch-price">TBA</div></div></div>
-      </div>
-    </div>
-    <div style="text-align:center;margin-top:40px;"><a href="#contact" class="btn-ghost reveal">Stay Updated</a></div>
-  </div>
-</section>
 
 <section id="newsletter">
   <div class="newsletter-inner">
@@ -407,32 +189,6 @@
   </div>
 </div>
 
-<section id="contact">
-  <div class="max-w">
-    <div class="section-label reveal">Bookings &amp; Press</div>
-    <h2 class="section-title reveal">GET IN<br>TOUCH</h2>
-    <div class="contact-grid">
-      <div class="contact-info reveal-left">
-        <p>For bookings, press inquiries, collaborations, and brand partnerships — reach out below. All serious inquiries welcomed.</p>
-        <div class="contact-items">
-          <div class="contact-item"><div class="ci-label">Genre</div><div class="ci-val">Afrobeats / Afrosounds</div></div>
-          <div class="contact-item"><div class="ci-label">Label</div><div class="ci-val">Independent · UnitedMasters</div></div>
-          <div class="contact-item"><div class="ci-label">Based</div><div class="ci-val">Lagos, Nigeria</div></div>
-          <div class="contact-item"><div class="ci-label">Email</div><div class="ci-val"><a href="mailto:andrestylez0017@gmail.com" class="contact-link">andrestylez0017@gmail.com</a></div></div>
-          <div class="contact-item"><div class="ci-label">WhatsApp</div><div class="ci-val"><a href="https://wa.me/2347073920562" target="_blank" rel="noopener" class="contact-link">+234 707 392 0562</a></div></div>
-          <div class="contact-item"><div class="ci-label">Instagram</div><div class="ci-val"><a href="https://instagram.com/andrestylez_1" target="_blank" rel="noopener" class="contact-link">@andrestylez_1</a></div></div>
-          <div class="contact-item"><div class="ci-label">Snapchat</div><div class="ci-val"><a href="https://snapchat.com/add/andrestylez007" target="_blank" rel="noopener" class="contact-link">@andrestylez007</a></div></div>
-        </div>
-      </div>
-      <div class="contact-form reveal-right" style="display:flex;flex-direction:column;justify-content:center;gap:24px;">
-        <p style="font-family:var(--font-mono);font-size:11px;letter-spacing:2px;color:var(--grey);text-transform:uppercase;line-height:1.8;">The fastest way to reach Gbádé is directly — hit the email or WhatsApp links on the left. All serious bookings, press, and collaboration inquiries are welcomed and responded to personally.</p>
-        <a href="mailto:andrestylez0017@gmail.com?subject=Inquiry" class="btn-primary" style="display:inline-block;text-align:center;max-width:280px;">Email Directly →</a>
-        <a href="https://wa.me/2347073920562" target="_blank" rel="noopener" class="btn-ghost" style="display:inline-block;text-align:center;max-width:280px;">WhatsApp →</a>
-      </div>
-    </div>
-  </div>
-</section>
-
 <footer>
   <div class="footer-inner">
     <div class="footer-top">
@@ -443,10 +199,13 @@
       <div class="footer-nav-group">
         <div class="footer-nav-title">Navigate</div>
         <ul class="footer-nav-links">
-          <li><a href="#about">About</a></li>
-          <li><a href="#music">Music</a></li>
-          <li><a href="#videos">Videos</a></li>
-          <li><a href="#shows">Shows</a></li>
+          <li><a href="about/">About</a></li>
+          <li><a href="music/">Music</a></li>
+          <li><a href="videos/">Videos</a></li>
+          <li><a href="shows/">Shows</a></li>
+          <li><a href="gallery/">Gallery</a></li>
+          <li><a href="merch/">Merch</a></li>
+          <li><a href="contact/">Contact</a></li>
         </ul>
       </div>
       <div class="footer-nav-group">
@@ -473,6 +232,7 @@
   </div>
 </footer>
 
+<script src="assets/js/theme.js"></script>
 <script src="assets/js/main.js"></script>
 </body>
 </html>

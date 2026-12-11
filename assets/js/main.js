@@ -56,8 +56,8 @@
 
   // NAV SCROLL STYLE
   window.addEventListener('scroll', () => {
-    document.querySelector('nav').style.background = window.scrollY > 60 ? 'rgba(8,8,8,0.95)' : 'transparent';
-  });
+    document.querySelector('nav').classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
 
   // HERO reveal immediately
   document.querySelectorAll('#hero .reveal').forEach((el, i) => {

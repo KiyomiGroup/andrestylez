@@ -1,0 +1,128 @@
+/* ═══════════════════════════════════════════════════════════════
+   LIGHT / DARK SWITCH
+   Light = the normal white + purple site.
+   Dark  = every white becomes black and every dark text becomes white.
+   Purple stays purple in both. The <html> element carries
+   class="light" or class="dark" (set by assets/js/theme.js).
+═══════════════════════════════════════════════════════════════ */
+
+/* ── the switch itself (works in both themes) ── */
+.theme-switch{position:relative;flex-shrink:0;width:54px;height:28px;padding:0;border-radius:999px;border:1px solid var(--lav,#E7DEFA);background:var(--tint,#F4F0FB);cursor:pointer;transition:background .25s,border-color .25s;-webkit-tap-highlight-color:transparent}
+.theme-switch .ts-knob{position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:#6C2BD9;box-shadow:0 2px 6px rgba(76,29,149,.45);transition:transform .28s cubic-bezier(.4,.1,.2,1)}
+.theme-switch .ts-ico{position:absolute;top:50%;width:13px;height:13px;margin-top:-6.5px;z-index:1;transition:color .25s;pointer-events:none}
+.theme-switch .ts-sun{left:7px;color:#fff}
+.theme-switch .ts-moon{right:7px;color:#8f86a3}
+html.dark .theme-switch{background:#0b0b0d;border-color:rgba(255,255,255,.28)}
+html.dark .theme-switch .ts-knob{transform:translateX(26px)}
+html.dark .theme-switch .ts-sun{color:#8f86a3}
+html.dark .theme-switch .ts-moon{color:#fff}
+.theme-switch:focus-visible{outline:2px solid #6C2BD9;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.theme-switch .ts-knob{transition:none}}
+@media(max-width:700px){.theme-switch{width:50px;height:26px}.theme-switch .ts-knob{width:20px;height:20px}.theme-switch .ts-sun{left:6px}.theme-switch .ts-moon{right:6px}html.dark .theme-switch .ts-knob{transform:translateX(24px)}}
+
+html{color-scheme:light}
+html.dark{color-scheme:dark}
+
+/* smooth cross-fade when toggling */
+body,#mainNav,.hx-frame,#hero.hx,.nav-links,.hx-rail a,.upcoming-release{transition:background-color .3s ease,color .3s ease,border-color .3s ease}
+
+/* ═══════════════ DARK ═══════════════ */
+html.dark{
+  /* style.css tokens */
+  --black:#000;--deep:#0a0a0c;--white:#fff;--grey:#bdb7cc;--mid:#151518;--border:rgba(255,255,255,.16);
+  /* hero.css tokens */
+  --ds-ink:#fff;--ds-white:#000;--ds-tint:#0b0b0e;--ds-lav:#2a2342;--ds-grey:#bdb7cc;
+  --ds-purple-soft:#A78BFA;
+}
+html.dark body{background:#000;color:#fff}
+
+/* nav */
+html.dark #mainNav{background:rgba(0,0,0,.92);border-bottom:1px solid rgba(255,255,255,.12)}
+html.dark #mainNav::before{background:linear-gradient(180deg,rgba(0,0,0,.96),rgba(0,0,0,0))!important}
+html.dark .nav-logo{color:#fff!important}
+html.dark .nav-links{background:rgba(0,0,0,.85);border-color:rgba(255,255,255,.18);box-shadow:0 6px 24px -12px rgba(0,0,0,.8)}
+html.dark .nav-links a{color:#bdb7cc!important}
+html.dark .nav-links a:hover{background:#17171b;color:#fff!important}
+html.dark .nav-links a.on{background:#fff;color:#000!important}
+html.dark .nav-ghost{background:transparent;border-color:#fff;color:#fff}
+html.dark .nav-ghost:hover{background:#fff;color:#000}
+html.dark .hamburger span{background:#fff}
+html.dark .mm-close{background:#fff;color:#000}
+html.dark .mobile-menu{background:rgba(0,0,0,.98)}
+html.dark .mobile-menu-links a{color:#fff}
+html.dark .mobile-menu-links a:hover{color:#A78BFA}
+
+/* hero */
+html.dark #hero.hx{background:#000;color:#fff}
+html.dark .hx-frame{background:radial-gradient(ellipse 70% 60% at 50% 38%,#0d0d10 0%,#07070a 62%,#120c22 100%);border-color:rgba(255,255,255,.14);box-shadow:0 40px 80px -50px rgba(108,43,217,.5)}
+html.dark .hx-word{-webkit-text-stroke-color:rgba(167,139,250,.5)}
+html.dark .hx-rail a{background:rgba(0,0,0,.75);border-color:rgba(255,255,255,.2);color:#A78BFA}
+html.dark .hx-rail a:hover{background:#6C2BD9;color:#fff}
+html.dark .hx-btn{background:#000;color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.4)}
+html.dark .hx-btn:hover{background:#6C2BD9}
+html.dark .hx-round{border-color:rgba(255,255,255,.85)}
+html.dark .hx-round:hover{background:#000;color:#fff}
+html.dark .hx-card{background:#17111f;box-shadow:0 0 0 1px rgba(255,255,255,.1)}
+html.dark .hx-card-accent{background:#6C2BD9}
+html.dark .hx-dock{background:rgba(0,0,0,.88);box-shadow:0 14px 34px -14px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.14)}
+html.dark .hx-card:hover .hx-pill{background:#fff;color:#000}
+
+/* sections that hard-code light surfaces */
+html.dark #about,html.dark #music,html.dark #shows,html.dark #gallery,html.dark #merch,html.dark #contact,html.dark #videos{background:#000}
+html.dark #about,html.dark #videos,html.dark #gallery,html.dark #contact{background:#0a0a0c}
+html.dark .about-img-accent::before{background:linear-gradient(135deg,transparent 50%,#0a0a0c 100%)}
+html.dark .about-body,html.dark .contact-info p,html.dark .merch-intro-right{color:rgba(255,255,255,.78)}
+html.dark .about-stat-num,html.dark .stat-num,html.dark .section-title,html.dark .track-title,html.dark .track-name,html.dark .show-city,html.dark .show-venue,html.dark .ci-val,html.dark .video-title,html.dark .merch-name,html.dark .featured-title,html.dark .footer-logo{color:#fff}
+html.dark .about-stat-label,html.dark .stat-label,html.dark .track-meta,html.dark .show-date,html.dark .show-country,html.dark .video-meta,html.dark .video-sub,html.dark .merch-price,html.dark .featured-sub,html.dark .ci-label{color:#bdb7cc}
+html.dark .section-title span{color:#A78BFA}
+html.dark .track-card,html.dark .show-card,html.dark .video-card,html.dark .featured-track,html.dark .merch-card{background:#101013;border-color:rgba(255,255,255,.14)}
+html.dark .track-card:hover,html.dark .show-card:hover,html.dark .video-card:hover{background:#17171c;border-color:#6C2BD9}
+html.dark .play-btn,html.dark .video-play{background:rgba(255,255,255,.12);color:#fff;border-color:#fff}
+html.dark .play-btn:hover{background:#6C2BD9;color:#fff}
+html.dark .gal-img-fallback,html.dark .gal-placeholder,html.dark .merch-img-inner{background:#151518;color:#bdb7cc}
+html.dark .socials-strip{background:#0a0a0c;border-color:rgba(255,255,255,.14)}
+html.dark .social-link{color:#bdb7cc}
+html.dark .social-link:hover{color:#A78BFA}
+html.dark .contact-link{color:#fff;border-bottom-color:rgba(167,139,250,.5)}
+html.dark .contact-link:hover{color:#A78BFA}
+html.dark .contact-item{border-bottom-color:rgba(255,255,255,.12)}
+html.dark .form-field label{color:#bdb7cc}
+html.dark .form-field input,html.dark .form-field select,html.dark .form-field textarea,html.dark .newsletter-form input{background:#101013;border-color:rgba(255,255,255,.2);color:#fff}
+html.dark .form-field input::placeholder,html.dark .form-field textarea::placeholder,html.dark .newsletter-form input::placeholder{color:#8f89a0}
+html.dark .btn-ghost{color:#fff;border-color:#fff}
+html.dark .btn-ghost:hover{background:#fff;color:#000}
+html.dark .stream-btn{background:#151518;color:#fff;border-color:rgba(255,255,255,.2)}
+html.dark .stream-btn.active{background:#6C2BD9;border-color:#6C2BD9;color:#fff}
+html.dark .stream-btn:hover{border-color:#A78BFA}
+html.dark .scp-inner{background:#101013;border-color:rgba(255,255,255,.14);color:#fff}
+html.dark .upcoming-release{background:linear-gradient(120deg,rgba(108,43,217,.28),rgba(108,43,217,0) 62%),#07070a;border-color:rgba(255,255,255,.16)}
+/* newsletter band stays purple; its text turns white, fields turn black */
+html.dark .newsletter-text .section-title,html.dark .newsletter-text .section-label{color:#fff}
+html.dark .newsletter-text p{color:rgba(255,255,255,.86)}
+html.dark #newsletter::before{color:rgba(255,255,255,.1)}
+html.dark .newsletter-form input{background:#000;border-color:rgba(255,255,255,.35);color:#fff}
+html.dark .newsletter-form button{background:#000;color:#fff!important}
+html.dark footer{background:#000!important;border-top:1px solid rgba(255,255,255,.14)}
+html.dark .footer-tagline,html.dark .footer-nav-links a,html.dark .footer-copy{color:#bdb7cc}
+html.dark .footer-nav-links a:hover{color:#fff}
+html.dark .footer-nav-title{color:#fff}
+html.dark .footer-bottom{border-top-color:rgba(255,255,255,.12)}
+
+/* phone layout */
+@media(max-width:700px){
+  html.dark #mainNav{background:#000;border-bottom-color:rgba(255,255,255,.14)}
+  html.dark .nav-links{background:#000}
+  html.dark .hx-frame{background:linear-gradient(180deg,#000,#0a0712 45%,#150d29);border:0;box-shadow:none}
+  html.dark .hx-stage .hx-c3{box-shadow:0 0 0 calc((100cqw - 32px)*.012) #000,0 30px 60px -30px rgba(0,0,0,.9)}
+  html.dark .hx-btn{background:#fff;color:#000;box-shadow:0 10px 24px -12px rgba(0,0,0,.9)}
+  html.dark .hx-round{background:#000;border-color:rgba(255,255,255,.35);color:#fff}
+  html.dark .hx-rail a{background:#000}
+  html.dark .hx-dock{background:#17111f}
+}
+
+/* fixes for the sign-up band (both themes): the button and the label were invisible */
+.newsletter-form button{background:#1a0f2e;color:#fff!important}
+.newsletter-text .section-label{color:rgba(255,255,255,.85)}
+.newsletter-text .section-label::before,.newsletter-text .section-label::after{color:rgba(255,255,255,.5)}
+html .newsletter-text .section-label{color:rgba(255,255,255,.85)}
+html.dark .newsletter-form button{background:#000}

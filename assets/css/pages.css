@@ -1,0 +1,7 @@
+/* Inner pages (about/, music/, videos/, shows/, gallery/, merch/, contact/)
+   The nav is fixed, so the first section needs room beneath it. */
+.subpage{min-height:70vh}
+.subpage > section:first-child{padding-top:150px}
+@media(max-width:1000px){.subpage > section:first-child{padding-top:130px}}
+@media(max-width:700px){.subpage > section:first-child{padding-top:190px}}
+@media(max-width:480px){.subpage > section:first-child{padding-top:180px}}
