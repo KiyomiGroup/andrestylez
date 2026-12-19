@@ -1,4 +1,4 @@
-/* Casanova pre-save music player.
+/* Casanova background music: plays the first 20 seconds at a low volume, then fades out.
    Starts the moment the loading intro opens onto the site (or straight away when there is no intro). Browsers only allow sound after a first tap/click/key, so if autoplay is
    blocked it starts on the visitor's first interaction). A floating button pauses / resumes it.
    Drop the track at assets/audio/casanova.mp3. If the file is missing, the player stays hidden. */
@@ -6,7 +6,7 @@
   var script=document.currentScript;
   var SRC=new URL('../audio/casanova.mp3',script.src).href;
   var PRESAVE='https://unitedmasters.com/m/casanova-27';
-  var VOL=0.85, KEY_PAUSED='gbade-music-paused', KEY_TIME='gbade-music-time';
+  var VOL=0.18, LIMIT=20, FADE=2.5, KEY_PAUSED='gbade-music-paused', KEY_TIME='gbade-music-time', KEY_DONE='gbade-music-done';  // quiet background level; plays the first 20s, then fades out
 
   var css=document.createElement('style');
   css.textContent=
@@ -30,28 +30,35 @@
   '@media(prefers-reduced-motion:reduce){.gb-eq i{animation:none;height:8px}}';
   document.head.appendChild(css);
 
-  var audio=new Audio(); audio.src=SRC; audio.loop=true; audio.preload='auto'; audio.volume=0;
+  var audio=new Audio(); audio.src=SRC; audio.loop=false; audio.preload='auto'; audio.volume=0;
   var ui=document.createElement('div'); ui.className='gb-player'; ui.setAttribute('role','group'); ui.setAttribute('aria-label','Music player');
   ui.innerHTML=
     '<button type="button" class="gb-play" aria-label="Pause music">'+
       '<svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>'+
       '<svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>'+
     '</button>'+
-    '<div class="gb-meta"><a href="'+PRESAVE+'" target="_blank" rel="noopener">Casanova</a><small>Pre-save now</small></div>'+
+    '<div class="gb-meta"><a href="'+PRESAVE+'" target="_blank" rel="noopener">Casanova</a><small>Out now</small></div>'+
     '<div class="gb-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div>';
   var btn=ui.querySelector('.gb-play');
 
-  var userPaused=false; try{ userPaused=sessionStorage.getItem(KEY_PAUSED)==='1'; }catch(e){}
-  try{ var t=parseFloat(sessionStorage.getItem(KEY_TIME)); if(t>0) audio.addEventListener('loadedmetadata',function(){ if(t<audio.duration) audio.currentTime=t; },{once:true}); }catch(e){}
+  var userPaused=false; try{ userPaused=sessionStorage.getItem(KEY_PAUSED)==='1'||sessionStorage.getItem(KEY_DONE)==='1'; }catch(e){}
+  try{ var t=parseFloat(sessionStorage.getItem(KEY_TIME)); if(t>0) audio.addEventListener('loadedmetadata',function(){ if(t<LIMIT) audio.currentTime=t; },{once:true}); }catch(e){}
 
   function setUI(){ var on=!audio.paused; ui.classList.toggle('playing',on); btn.setAttribute('aria-label',on?'Pause music':'Play music'); }
-  function fadeIn(){ var v=0; clearInterval(audio._f); audio._f=setInterval(function(){ v=Math.min(VOL,v+0.05); audio.volume=v; if(v>=VOL) clearInterval(audio._f); },70); }
+  function fadeIn(){ var v=0; clearInterval(audio._f); audio._f=setInterval(function(){ v=Math.min(VOL,v+0.05); audio.volume=v; if(v>=VOL){ clearInterval(audio._f); audio._f=0; } },70); }
   function play(){ return audio.play().then(function(){ fadeIn(); setUI(); return true; }).catch(function(){ setUI(); return false; }); }
   function pause(){ audio.pause(); setUI(); }
+  function finish(){ audio.pause(); audio.currentTime=0; userPaused=true; try{sessionStorage.setItem(KEY_DONE,'1');sessionStorage.removeItem(KEY_TIME);}catch(e){} setUI(); }
+  audio.addEventListener('timeupdate',function(){
+    var t=audio.currentTime;
+    if(t>=LIMIT){ finish(); return; }
+    if(t>LIMIT-FADE && !audio._f){ audio.volume=Math.max(0,VOL*(LIMIT-t)/FADE); }   // gentle fade-out over the last 2.5s
+  });
+  audio.addEventListener('ended',finish);
 
   btn.addEventListener('click',function(e){
     e.stopPropagation();
-    if(audio.paused){ userPaused=false; try{sessionStorage.setItem(KEY_PAUSED,'0');}catch(x){} play(); }
+    if(audio.paused){ userPaused=false; try{sessionStorage.setItem(KEY_PAUSED,'0');sessionStorage.removeItem(KEY_DONE);}catch(x){} if(audio.currentTime>=LIMIT-0.5) audio.currentTime=0; audio.volume=0; play(); }
     else { userPaused=true; try{sessionStorage.setItem(KEY_PAUSED,'1');}catch(x){} pause(); }
   });
   audio.addEventListener('play',setUI); audio.addEventListener('pause',setUI);
@@ -64,7 +71,7 @@
     if(userPaused){ cleanup(); return; }
     play().then(function(ok){ if(ok) cleanup(); });
   }
-  var evts=['pointerdown','keydown','touchend'];
+  var evts=['pointerdown','pointerup','click','keydown','touchend'];   // the first real tap / click / key press / finished swipe
   function cleanup(){ evts.forEach(function(n){ document.removeEventListener(n,onGesture,true); }); }
   evts.forEach(function(n){ document.addEventListener(n,onGesture,true); });
 

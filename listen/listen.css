@@ -127,3 +127,29 @@ html.dark .links .links-preadd .name small{color:var(--purple-soft)}
 html.dark .links a:hover .go,html.dark .socials a:hover{color:var(--purple-soft)}
 html.dark .foot{border-top-color:rgba(255,255,255,.16)}
 html.dark a:focus-visible{outline-color:var(--purple-soft)}
+
+/* ═══ Structured layout: WhatsApp row · new song · artist pages ═══ */
+.block.first{margin-top:0}
+.links .links-circle{border-color:var(--purple);background:var(--tint)}
+.links .links-circle .name small{color:var(--purple)}
+.ico.whatsapp{background:#25D366;color:#fff}
+.song{display:flex;gap:16px;align-items:center;padding:14px;margin-bottom:12px;background:linear-gradient(120deg,var(--tint),#fff 70%);border:1px solid var(--purple);border-radius:20px;box-shadow:0 14px 30px -22px rgba(76,29,149,.5)}
+.song-art{width:96px;height:96px;flex-shrink:0;background:var(--lav);overflow:hidden;border-radius:14px}
+.song-art img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.song-info{display:flex;flex-direction:column;gap:4px;min-width:0}
+.song .release-kind{color:var(--purple)}
+html.dark .song{background:linear-gradient(120deg,rgba(108,43,217,.3),#000 70%)}
+html.dark .song .release-kind{color:var(--purple-soft)}
+html.dark .links .links-circle{background:rgba(108,43,217,.22)}
+html.dark .links .links-circle .name small{color:var(--purple-soft)}
+html.dark .ico.whatsapp{background:#25D366;color:#fff}
+@media (max-width:420px){.song-art{width:84px;height:84px}}
+
+/* ═══ Background B · artist portrait (dark first, light variant) ═══ */
+.bg-name{display:none}
+.bg-artist{opacity:.32;right:auto;left:50%;transform:translateX(-50%);top:-6vh;bottom:auto;width:130vw;max-width:760px;height:75vh;aspect-ratio:auto;border-radius:0;object-position:62% 18%;-webkit-mask-image:linear-gradient(#000 25%,transparent 95%);mask-image:linear-gradient(#000 25%,transparent 95%)}
+.bg-vignette{display:block;position:absolute;inset:0;background:linear-gradient(180deg,rgba(108,43,217,.14),rgba(255,255,255,.72) 60%,#fff)}
+.bg{background:linear-gradient(180deg,var(--lav),#fff 80%)}
+html.dark .bg{background:#000}
+html.dark .bg-artist{opacity:.55}
+html.dark .bg-vignette{background:linear-gradient(180deg,rgba(60,20,130,.35),rgba(0,0,0,.7) 60%,#000)}
