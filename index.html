@@ -17,6 +17,11 @@
 /* loading intro: show when someone arrives from outside the site (a shared link, bio link, search...). ?intro forces it */
 (function(){try{var f=/[?&]intro/.test(location.search),ext=true;if(document.referrer){try{ext=new URL(document.referrer).origin!==location.origin}catch(e){}}if(f||ext)document.documentElement.classList.add('intro-on');}catch(e){}})();
 </script>
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="assets/icons/site.webmanifest">
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="stylesheet" href="assets/css/hero.css">
