@@ -27,6 +27,15 @@
 <link rel="stylesheet" href="listen.css">
 <link rel="stylesheet" href="../assets/css/theme.css">
 <link rel="stylesheet" href="../assets/css/intro.css">
+<style>
+.watch-link{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;font-family:var(--font-mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--purple);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.watch-link svg:first-child{width:11px;height:11px}
+.watch-link .ico-arrow{width:12px;height:12px}
+.watch-link:hover{color:var(--ink)}
+html.dark .watch-link{color:var(--purple-soft)}
+html.dark .watch-link:hover{color:#fff}
+</style>
+
 </head>
 <body>
 
@@ -111,6 +120,7 @@
         <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/></svg></span>
         <span class="name">More Platforms<small>Deezer · Tidal · Amazon &amp; more</small></span><span class="go"><svg class="ico-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></a></li>
     </ul>
+    <a class="watch-link" href="../videos/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Watch music video<svg class="ico-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a>
   </section>
 
   <!-- 3 · ARTIST PAGES -->
